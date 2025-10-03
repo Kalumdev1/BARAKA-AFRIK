@@ -1,0 +1,221 @@
+
+/*  Variables couleurs  */
+:root {
+  --gold: #d4af37;
+  --dark-bg: #573425;
+  --light-bg: #f8f9fa;
+  --text-light: #fff;
+  --text-dark:#c99a6b;
+}
+
+/*  Global  */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  scroll-behavior: smooth;
+  background-color: var(#8b4c39);
+}
+
+a {
+  text-decoration: #573425 ;
+}
+
+.section-title {
+  font-weight: bold;
+  font-size: 2rem;
+  color: var(--dark-bg);
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  width: 60px;
+  height: 3px;
+  background-color: var(--gold);
+  display: block;
+  margin: 10px auto 0;
+  border-radius: 3px;
+}
+
+/*  Navbar */
+.navbar {
+  padding: 1rem 2rem;
+  transition: background-color 0.3s ease;
+}
+
+.navbar-brand img.logo {
+  height: 50px;
+}
+
+.nav-link {
+  font-weight: 500;
+  margin-left: 1rem;
+  color: var(--text-light) ;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--gold) ;
+}
+
+/*  Hero */
+.hero {
+  height: 100vh;
+  background: url('images/photo\ acceuil.jpg')center/cover no-repeat;
+  text-shadow: 2px 2px 6px #573425(0,0,0,0.6);
+}
+
+.hero .btn-gold {
+  background-color: var(--gold);
+  border: none;
+  color: var(--dark-bg);
+  font-weight: bold;
+  padding: 0.7rem 2rem;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.hero .btn-gold:hover {
+  background-color: #b8922e;
+  color: #fff;
+}
+
+/* Menus & Spécialités */
+.menu-scroll {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  scroll-snap-type: x mandatory;
+}
+
+.menu-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.menu-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--gold);
+  border-radius: 5px;
+}
+
+.menu-card, .special-card {
+  min-width: 250px;
+  background-color: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  scroll-snap-align: start;
+  transition: transform 0.3s;
+}
+
+.menu-card:hover, .special-card:hover {
+  transform: translateY(-5px);
+}
+
+.menu-card img, .special-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.menu-card .card-body, .special-card .card-body {
+  padding: 1rem;
+  text-align: center;
+}
+
+.menu-card h5, .special-card h5 {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.menu-card p, .special-card p {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+}
+
+/*  About Section */
+#about img {
+  max-width: 100%;
+  border-radius: 15px;
+}
+
+#about p {
+  font-size: 1rem;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* Contact */
+#contact form {
+  transition: all 0.3s ease;
+}
+
+#contact form:hover {
+  transform: translateY(-5px);
+}
+
+#contact .btn-gold {
+  background-color: var(--gold);
+  color: var(--dark-bg);
+  border-radius: 30px;
+  font-weight: bold;
+}
+
+#contact .btn-gold:hover {
+  background-color: #b8922e;
+  color: #fff;
+}
+
+/* Footer */
+footer {
+  background-color: #8b4c39; 
+  color: #fff;
+  font-size: 0.9rem;
+  padding: 2.5rem 0;
+  text-align: center;
+  position: relative;
+}
+
+footer p {
+  margin-bottom: 1rem;
+}
+
+footer .social-icons a {
+  color: #fff;
+  margin: 0 15px;
+  font-size: 1.8rem;
+  display: inline-block;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+footer .social-icons a:hover {
+  color: #d4af7f; 
+  transform: translateY(-5px) scale(1.2); 
+}
+
+/* Petite animation de pulsation */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+footer .social-icons a:hover {
+  animation: pulse 0.6s;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .menu-card, .special-card {
+    min-width: 200px;
+  }
+}
